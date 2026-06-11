@@ -22,7 +22,48 @@ void encryptProcess(char *text, int key) {
 
 
 void decrypt_main() {
-    // Add decryption code here
+    
+        // VARs
+    int topSecretDecrypt;
+    char enText[265];
+    char deText[265];
+
+    // Add encryption code here
+
+    printf("Encrypt mode selected.\n");
+    printf("\n");
+
+    printf("Please enter the Top Secret code.\n");
+    scanf("%d", &topSecretDecrypt);
+
+    if (topSecretDecrypt != 0) {
+
+        printf("Code Accepted.. \n\n");
+    }
+
+    topSecretDecrypt = 26 - topSecretDecrypt;
+
+    // No read trailing \n
+    while (getchar() != '\n'); 
+    
+
+    // Input Text Prompt
+    printf("Please enter the text to decrypt:\n");
+
+    fgets(enText, sizeof(enText), stdin);
+    // Get rid of the newline
+    enText[strcspn(enText, "\n")] = '\0';
+
+    printf("\nEncrypting..\n\n");
+
+    encryptProcess(enText, topSecretDecrypt);
+
+    printf("Decrypted Text:\n\n");
+
+    strcpy(deText, enText);
+
+    printf("%s\n", deText);
+
 }
 
 
@@ -88,8 +129,8 @@ int main() {
         
         encrypt_main();
     } else if (mode == 2) {
-        printf("Decrypt mode selected.\n");
-        // Add decryption code here
+        printf("\n\n\n\n");
+        decrypt_main();
     } else {
         printf("Invalid selection. Please enter 1 or 2.\n");
     }

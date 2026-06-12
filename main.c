@@ -1,6 +1,23 @@
 #include "stdio.h"
 #include "string.h"
 
+
+    // VARs
+
+    int isActive;
+
+    int topSecretDecrypt;
+    char enText[265];
+    char deText[265];
+
+    int topSecretCrypt;
+    char inputText[265];
+    char outputText[265];
+
+    int mode;
+
+
+
 void encryptProcess(char *text, int key) {
     for (int i = 0; text[i] != '\0'; i++) {
 
@@ -16,17 +33,30 @@ void encryptProcess(char *text, int key) {
 }
 
 
+int reduceSecret(int key) {
+    // Math formula handles any size instantly
+    key = ((key % 26) + 26) % 26;
+    printf("Adjusting Key to bound 26... current value: %d\n", key);
+    return key;
 
+
+    /*
+    while (topSecretCrypt > 26) {
+        topSecretDecrypt = topSecretDecrypt - 1;
+    }
+
+    while (topSecretCrypt > 26) {
+        topSecretCrypt = topSecretCrypt -1;
+    }
+    
+    */
+   
+}   
 
 
 
 
 void decrypt_main() {
-    
-        // VARs
-    int topSecretDecrypt;
-    char enText[265];
-    char deText[265];
 
     // Add encryption code here
 
@@ -40,6 +70,8 @@ void decrypt_main() {
 
         printf("Code Accepted.. \n\n");
     }
+
+    topSecretDecrypt = reduceSecret(topSecretDecrypt);
 
     topSecretDecrypt = 26 - topSecretDecrypt;
 
@@ -62,18 +94,17 @@ void decrypt_main() {
 
     strcpy(deText, enText);
 
-    printf("%s\n", deText);
+    printf("%s\n\n", deText);
+
+    printf("Press Enter to continue to main GUI:");
+    getchar();
+    isActive = 1;
 
 }
 
 
 
 void encrypt_main() {
-
-    // VARs
-    int topSecretCrypt;
-    char inputText[265];
-    char outputText[265];
 
     // Add encryption code here
 
@@ -91,6 +122,7 @@ void encrypt_main() {
     // No read trailing \n
     while (getchar() != '\n'); 
     
+    topSecretCrypt = reduceSecret(topSecretCrypt);
 
     // Input Text Prompt
     printf("Please enter the text to encrypt:\n");
@@ -107,32 +139,50 @@ void encrypt_main() {
 
     strcpy(outputText, inputText);
 
-    printf("%s\n", outputText);
+    printf("%s\n\n", outputText);
+
+    printf("Press Enter to continue to main GUI:");
+    getchar();
+
+
 
 }
 
 int main() {
-    printf("Hello ANONYMOUS,\n");
-    printf("Welcome to EnDy\n\n");
+    
+    isActive = 1;
 
-    printf("Please enter 1 for Encrypt:\n");
-    printf("Please enter 2 for Decrypt:\n\n");
+    while (isActive != 0) {
+
+        isActive = 1;
+
+        printf("Hello ANONYMOUS,\n");
+        printf("Welcome to EnDy\n\n");
+
+        printf("Please enter 1 for Encrypt:\n");
+        printf("Please enter 2 for Decrypt:\n");
+        printf("Press 0 to Exit:\n\n");
 
 
-    // Selection
+        // Selection
 
-    int mode;
-    scanf("%d", &mode);
-
-    if (mode == 1) {
-        printf("\n\n\n\n");
         
-        encrypt_main();
-    } else if (mode == 2) {
-        printf("\n\n\n\n");
-        decrypt_main();
-    } else {
-        printf("Invalid selection. Please enter 1 or 2.\n");
+        scanf("%d", &mode);
+
+        if (mode == 1) {
+            printf("\n\n\n\n");
+            
+            encrypt_main();
+        } else if (mode == 2) {
+            printf("\n\n\n\n");
+            decrypt_main();
+        } else if (mode == 0) {
+            isActive = 0;
+        
+        } else {
+            printf("Invalid selection. Please enter 0, 1 or 2.\n");
+        }
+
     }
 }
 
